@@ -71,3 +71,8 @@ Route::middleware('auth')->group(function () {
 Route::get('/events/{event}', [EventController::class, 'show'])
     ->whereNumber('event')
     ->name('events.show');
+
+// Endpoint API untuk praktikum deployment
+Route::get('/api/pengelolaan_event', function () {
+    return \App\Models\Event::all();
+});
